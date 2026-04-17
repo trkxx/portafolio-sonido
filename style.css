@@ -145,3 +145,53 @@ body {
     opacity: 0.8; /* Un pelito transparente para que no brille tanto sobre el morado */
     pointer-events: none; /* Para que no te moleste si intentas hacer clic cerca */
 }
+
+/* =========================================
+   MEDIA QUERIES - MODO CELULAR 
+   (Pantallas menores a 768px)
+========================================= */
+@media screen and (max-width: 768px) {
+    
+    /* Matamos el caos flotante: centramos todo y que ocupe el ancho de la pantalla */
+    #titulo-flotante, 
+    #seccion-vivo, 
+    #seccion-estudio, 
+    #seccion-contacto, 
+    .caja-liminal {
+        margin: 20px 5% !important;
+        max-width: 90% !important;
+        width: auto;
+        padding: 15px; /* Un poco menos de padding pa que respire en movil */
+    }
+
+    /* Ajustamos el menú para que los links no se monten uno arriba del otro */
+    .menu-principal {
+        padding: 10px 0;
+    }
+    
+    .menu-principal a {
+        margin: 0 5px;
+        font-size: 14px; /* Achicamos la letra del menú */
+        display: inline-block;
+        padding-bottom: 5px;
+    }
+
+    /* Forzamos a que fotos, videos y el reproductor de YouTube nunca se salgan de su caja */
+    .media-vacia img, 
+    .media-vacia video, 
+    .media-vacia iframe {
+        width: 100% !important;
+        height: auto !important;
+        margin: 10px auto;
+    }
+
+    /* Ajuste específico para que los iframes de YouTube no queden como una franja enana */
+    .media-vacia iframe[src*="youtube"] {
+        min-height: 200px;
+    }
+
+    /* Si llegas a poner GIFs shitpost, los achicamos pa que no tapen la mitad del celular */
+    .gif-shitpost {
+        max-width: 80px !important;
+    }
+}
