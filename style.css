@@ -1,0 +1,147 @@
+/* Paleta morada depresiva/liminal */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #0f0b14; /* Morado abismal casi negro */
+    color: #9d8baf; /* Lila ceniza apagado */
+    font-family: "Courier New", Courier, monospace;
+    overflow-x: hidden;
+}
+
+/* Las cajas flotantes*/
+.caja-liminal {
+    background: rgba(26, 18, 33, 0.7); /* Fondo morado grisáceo semi-transparente */
+    border: 1px dashed #59456b; /* Borde punteado morado oscuro */
+    padding: 25px;
+    box-shadow: 5px 5px 20px rgba(0,0,0,0.8);
+    backdrop-filter: blur(2px);
+    position: relative;
+    z-index: 10; /* Para que quede por encima del efecto animado */
+}
+
+.caja-liminal h1, .caja-liminal h2 {
+    color: #7a6391; /* Morado medio */
+    margin-bottom: 10px;
+    text-transform: lowercase;
+    font-weight: normal;
+}
+
+.caja-liminal p {
+    color: #8c7e9c;
+    margin-bottom: 5px;
+}
+
+.gear {
+    font-size: 14px; 
+    color: #59456b !important; 
+    margin-top: 10px;
+}
+
+/* Estilo de los links con animación suave */
+.caja-liminal a {
+    color: #634d78;
+    text-decoration: underline dashed;
+    transition: all 0.3s ease; /* Transición suave */
+}
+
+.caja-liminal a:hover {
+    color: #c0add6; /* Brilla lila al pasar el mouse */
+    text-shadow: 0 0 8px #c0add6;
+}
+
+/* --- DISTRIBUCIÓN FLOTANTE --- */
+#titulo-flotante {
+    margin: 5% 10% 0 5%;
+    max-width: 400px;
+}
+
+#seccion-vivo {
+    margin: 10% 5% 5% 55%;
+    max-width: 450px;
+}
+
+#seccion-estudio {
+    margin: 5% 40% 10% 15%;
+    max-width: 500px;
+}
+
+#seccion-contacto {
+    margin: 0 5% 5% 70%;
+    max-width: 200px;
+    text-align: center;
+}
+
+.media-vacia {
+    margin-top: 15px;
+    padding: 15px 10px;
+    background-color: #0b080f;
+    border: 1px dotted #403050;
+    text-align: left;
+}
+
+/* --- DETALLE ANIMADO: SCANLINES (Líneas de monitor viejo) --- */
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0),
+        rgba(255, 255, 255, 0) 50%,
+        rgba(20, 10, 30, 0.2) 50%, /* Tinte morado sutil en la línea */
+        rgba(20, 10, 30, 0.2)
+    );
+    background-size: 100% 4px; /* Tamaño de la línea */
+    pointer-events: none; /* Deja hacer clic en las cosas de abajo */
+    z-index: 5;
+    animation: scroll-scanlines 10s linear infinite;
+}
+
+@keyframes scroll-scanlines {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 100vh; }
+}
+
+/* Ajuste para que los videos/audios no rompan las cajas */
+.media-vacia iframe {
+    max-width: 100%;
+    margin-top: 10px;
+    border: 1px solid #403050;
+}
+
+/* --- MENÚ DE NAVEGACIÓN --- */
+.menu-principal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 200;
+    text-align: center;
+    padding: 15px 0;
+    background: rgba(15, 11, 20, 0.9);
+    border-bottom: 1px dashed #59456b;
+    backdrop-filter: blur(5px);
+}
+
+.menu-principal a {
+    color: #634d78;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.menu-principal a:hover, .menu-principal a.activo {
+    color: #c0add6;
+    text-shadow: 0 0 8px #c0add6;
+}
+
+/* Clase para que los GIFs floten sin empujar las cajas */
+.gif-shitpost {
+    position: fixed; 
+    z-index: 100; /* Para que quede por encima de todo, incluso de las scanlines */
+    opacity: 0.8; /* Un pelito transparente para que no brille tanto sobre el morado */
+    pointer-events: none; /* Para que no te moleste si intentas hacer clic cerca */
+}
